@@ -10,7 +10,7 @@
 <style>
 /* VOICE: cálida, ordenada, honesta; documento editorial para un cliente familiar
    IDEA: la libreta de la despensa: etiquetas, sello y notas de origen
-   PICTURE: sello circular 100% ARTESANAL junto al logotipo tipográfico
+   PICTURE: logotipo tipográfico KIKA a gran tamaño
    COLOUR and TYPE: blanco roto base, azul KIKA dominante, corteza como acento; Young Serif + DM Sans
    LAYOUT: navegación lateral fija, columna de lectura de 760px, bloques de justificación en crema */
 :root{color-scheme:light;
@@ -42,15 +42,13 @@ section{padding:clamp(56px,8vw,110px) max(6vw,20px);border-bottom:1px solid var(
 .wrap{max-width:780px}
 
 /* portada */
-.cover{min-height:92vh;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:40px}
+.cover{min-height:92vh;display:grid;align-items:center}
 .word{font-family:"Young Serif",serif;font-size:clamp(84px,13vw,170px);letter-spacing:.14em;color:var(--azul);line-height:1}
 .art{display:flex;align-items:center;gap:16px;font-weight:700;letter-spacing:.06em;font-size:clamp(16px,2vw,22px);color:var(--azul);margin:14px 0 40px}
 .art::before,.art::after{content:"";height:2px;width:56px;background:var(--azul)}
 .tag{font-family:"Young Serif",serif;font-size:clamp(26px,3vw,34px);color:var(--corteza);margin-bottom:36px}
 .meta{display:flex;flex-wrap:wrap;gap:12px 40px;font-size:15px;color:var(--suave)}
 .meta b{display:block;color:var(--ink);font-weight:500}
-.seal{width:100%;max-width:380px;justify-self:center}
-@media(max-width:720px){.cover{grid-template-columns:1fr}.seal{max-width:240px;order:-1}}
 
 /* bloques */
 .lead{font-family:"Young Serif",serif;font-size:clamp(24px,3vw,30px);color:var(--azul);line-height:1.3;max-width:30ch;margin:6px 0 20px}
@@ -142,16 +140,6 @@ footer{padding:48px max(6vw,20px);font-size:14px;color:var(--suave)}
     <div>Preparado por<b>FoxBranding</b></div>
    </div>
   </div>
-  <svg class="seal" viewBox="0 0 400 400" role="img" aria-label="Sello circular KIKA 100% artesanal">
-   <defs><path id="arc" d="M200,200 m-150,0 a150,150 0 1,1 300,0 a150,150 0 1,1 -300,0"/></defs>
-   <circle cx="200" cy="200" r="192" fill="#F3EBDD"/>
-   <circle cx="200" cy="200" r="178" fill="none" stroke="#1F2F4D" stroke-width="2"/>
-   <circle cx="200" cy="200" r="118" fill="none" stroke="#1F2F4D" stroke-width="1.5"/>
-   <text font-family="DM Sans, sans-serif" font-weight="700" font-size="21" letter-spacing="5" fill="#1F2F4D"><textPath href="#arc" startOffset="0">100% ARTESANAL · VILLA NUEVA · GUATEMALA ·</textPath></text>
-   <text x="200" y="214" text-anchor="middle" font-family="Young Serif, Georgia, serif" font-size="64" letter-spacing="8" fill="#1F2F4D">KIKA</text>
-   <path d="M150 238 h100" stroke="#B5643C" stroke-width="3" stroke-linecap="round"/>
-   <circle cx="200" cy="160" r="5" fill="#B5643C"/>
-  </svg>
  </div>
 </section>
 
