@@ -8,27 +8,28 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: cálida, ordenada, honesta; documento editorial para un cliente familiar
-   IDEA: la libreta de la despensa: etiquetas, sello y notas de origen
+/* VOICE: estratégica, clara, comercial; documento base de marca
+   IDEA: la ficha de producto de una marca artesanal profesional
    PICTURE: logotipo tipográfico KIKA a gran tamaño
    COLOUR and TYPE: blanco roto base, azul KIKA dominante, corteza como acento; Young Serif + DM Sans
-   LAYOUT: navegación lateral fija, columna de lectura de 760px, bloques de justificación en crema */
+   LAYOUT: navegación lateral fija, columna de lectura de 780px */
 :root{color-scheme:light;
---azul:#1F2F4D;--crema:#F3EBDD;--corteza:#B5643C;--huerta:#6E7F55;--bg:#FAFAF8;--ink:#2A2622;--suave:#6B645C;--linea:#E6E0D6}
+--azul:#1F2F4D;--crema:#F3EBDD;--corteza:#B5643C;--huerta:#6E7F55;--miel:#C8963E;--bg:#FAFAF8;--ink:#2A2622;--suave:#6B645C;--linea:#E6E0D6}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;color:var(--azul);line-height:1.1;text-wrap:balance;margin:0}
 h2{font-size:clamp(32px,4.4vw,46px);margin-bottom:28px}
-h3{font-size:24px;margin:44px 0 12px}
+h3{font-size:24px;margin:44px 0 12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 p{margin:0 0 14px;max-width:68ch}
 .eye{font-size:14px;font-weight:700;color:var(--corteza);margin-bottom:10px}
+.pill{font:700 12px/1 "DM Sans",sans-serif;border-radius:99px;padding:6px 10px;letter-spacing:.02em}
+.pub{background:#E6EBE0;color:#4C5A3A}.int{background:#ECEEF3;color:var(--azul)}
 
-/* navegación */
 nav{position:fixed;inset:0 auto 0 0;width:230px;padding:40px 28px;border-right:1px solid var(--linea);background:var(--bg);display:flex;flex-direction:column;gap:4px;z-index:5}
 nav .logo{font-family:"Young Serif",serif;font-size:28px;letter-spacing:.12em;color:var(--azul);margin-bottom:24px;text-decoration:none}
-nav a{color:var(--suave);text-decoration:none;font-size:15px;padding:7px 0;border-radius:4px}
+nav a{color:var(--suave);text-decoration:none;font-size:15px;padding:7px 0}
 nav a:hover,nav a:focus-visible{color:var(--azul)}
 nav a.on{color:var(--azul);font-weight:700}
 main{margin-left:230px}
@@ -41,60 +42,66 @@ main{margin-left:230px}
 section{padding:clamp(56px,8vw,110px) max(6vw,20px);border-bottom:1px solid var(--linea)}
 .wrap{max-width:780px}
 
-/* portada */
-.cover{min-height:92vh;display:grid;align-items:center}
+.cover{min-height:88vh;display:grid;align-content:center}
 .word{font-family:"Young Serif",serif;font-size:clamp(84px,13vw,170px);letter-spacing:.14em;color:var(--azul);line-height:1}
-.art{display:flex;align-items:center;gap:16px;font-weight:700;letter-spacing:.06em;font-size:clamp(16px,2vw,22px);color:var(--azul);margin:14px 0 40px}
+.art{display:flex;align-items:center;gap:16px;font-weight:700;letter-spacing:.06em;font-size:clamp(16px,2vw,22px);color:var(--azul);margin:14px 0 36px}
 .art::before,.art::after{content:"";height:2px;width:56px;background:var(--azul)}
-.tag{font-family:"Young Serif",serif;font-size:clamp(26px,3vw,34px);color:var(--corteza);margin-bottom:36px}
+.tag{font-family:"Young Serif",serif;font-size:clamp(24px,2.8vw,32px);color:var(--corteza);margin-bottom:36px;max-width:22ch}
 .meta{display:flex;flex-wrap:wrap;gap:12px 40px;font-size:15px;color:var(--suave)}
 .meta b{display:block;color:var(--ink);font-weight:500}
+.uso{margin-top:56px;border-top:1px solid var(--linea);padding-top:28px;max-width:780px}
+.uso p{font-size:16px;color:var(--suave)}
 
-/* bloques */
-.lead{font-family:"Young Serif",serif;font-size:clamp(24px,3vw,30px);color:var(--azul);line-height:1.3;max-width:30ch;margin:6px 0 20px}
+.lead{font-family:"Young Serif",serif;font-size:clamp(23px,2.8vw,29px);color:var(--azul);line-height:1.32;max-width:34ch;margin:6px 0 18px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;margin:18px 0}
 .card{border:1px solid var(--linea);border-radius:10px;padding:20px 22px;background:#fff}
 .card h4{font:700 16px/1.3 "DM Sans",sans-serif;color:var(--azul);margin:0 0 6px}
-.card p{font-size:15px;margin:0;color:var(--suave)}
+.card p{font-size:15px;margin:0 0 6px;color:var(--suave)}
+.card p:last-child{margin:0}
+.card .ap{color:var(--ink)}
+.card .ap b{color:var(--corteza);font-weight:700}
 ul.clean{padding:0;margin:0 0 14px;list-style:none}
 ul.clean li{padding:9px 0;border-bottom:1px solid var(--linea)}
 ul.clean li:last-child{border-bottom:0}
 .tension{background:var(--azul);color:#fff;border-radius:12px;padding:34px 32px;margin:28px 0}
 .tension .t{font-family:"Young Serif",serif;font-size:clamp(26px,3.4vw,36px);line-height:1.2;color:#fff;margin-bottom:14px}
-.tension p{color:#DCE1EA;margin:0}
+.tension p{color:#DCE1EA;margin:0 0 10px}
+.tension p:last-child{margin:0}
 .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
 .chip{display:inline-block;border:1px solid var(--linea);border-radius:99px;padding:6px 14px;margin:0 6px 8px 0;font-size:15px;background:#fff}
 .ok,.no{border-radius:10px;padding:18px 20px;font-size:16px}
 .ok{background:#EEF1EA}.no{background:#F6ECE6}
 .ok b,.no b{display:block;font-size:14px;margin-bottom:6px}
 .ok b{color:var(--huerta)}.no b{color:var(--corteza)}
+.terr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));border:1px solid var(--linea);border-radius:12px;overflow:hidden;background:#fff;margin:18px 0}
+.terr div{padding:20px 22px;border-right:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.terr b{display:block;color:var(--azul);margin-bottom:4px}
+.terr span{font-size:15px;color:var(--suave)}
 
-/* justificación */
-.why{background:var(--crema);border-radius:12px;padding:24px 26px;margin:24px 0}
-.why .h{font-weight:700;color:var(--corteza);font-size:15px;margin-bottom:14px}
-.why dl{margin:0;display:grid;grid-template-columns:10em minmax(0,1fr);gap:10px 18px}
-.why dt{font-size:14px;font-weight:700;color:var(--azul)}
-.why dd{margin:0;font-size:16px}
-.why dd q{font-style:italic;color:var(--suave)}
-@media(max-width:600px){.why dl{grid-template-columns:1fr;gap:4px}.why dd{margin-bottom:12px}}
+.seals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin:18px 0}
+.seal{border:1px solid var(--linea);border-radius:12px;background:#fff;padding:22px}
+.seal .s{display:inline-flex;align-items:center;font-weight:700;letter-spacing:.05em;font-size:14px;color:var(--azul);border:2px solid currentColor;border-radius:99px;padding:8px 14px;margin-bottom:12px}
+.seal p{font-size:15px;color:var(--suave);margin:0}
 
-/* paleta */
-.pal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.pal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px}
 .sw{border:1px solid var(--linea);border-radius:10px;overflow:hidden;background:#fff}
-.sw .c{height:96px}
+.sw .c{height:84px}
 .sw .i{padding:14px 16px;font-size:14px;color:var(--suave)}
 .sw .i b{display:block;color:var(--ink);font-size:16px}
 .sw .i code{font:500 14px "DM Sans",sans-serif;color:var(--azul)}
 .type{border:1px solid var(--linea);border-radius:10px;padding:24px;background:#fff}
 .type .s1{font-family:"Young Serif",serif;font-size:44px;color:var(--azul);line-height:1.1}
 .type .s2{font-size:20px}
+.cat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin:14px 0}
+.cat div{border-radius:10px;padding:16px;color:#fff;font-weight:700}
+.tbd{border:2px dashed var(--azul);border-radius:12px;padding:44px 28px;text-align:center;margin:28px 0;background:#fff}
+.tbd .tt{font-family:"Young Serif",serif;font-size:clamp(26px,3.4vw,36px);color:var(--azul);letter-spacing:.06em;margin-bottom:12px}
+.tbd p{margin:0 auto;font-size:15px;color:var(--suave);max-width:52ch}
 
-/* tablas */
 table{width:100%;border-collapse:collapse;font-size:15px;margin:16px 0}
 th{text-align:left;font-size:14px;color:var(--azul);border-bottom:2px solid var(--azul);padding:10px 12px 10px 0}
 td{border-bottom:1px solid var(--linea);padding:12px 12px 12px 0;vertical-align:top}
 
-/* manifiesto */
 .mani{background:var(--crema)}
 .mani .txt{font-family:"Young Serif",serif;font-size:clamp(20px,2.3vw,25px);line-height:1.5;color:var(--azul);max-width:34em}
 .mani .txt p{max-width:none;margin-bottom:22px}
@@ -104,6 +111,7 @@ td{border-bottom:1px solid var(--linea);padding:12px 12px 12px 0;vertical-align:
 .step{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;align-items:start}
 .step::before{counter-increment:s;content:counter(s);font-family:"Young Serif",serif;font-size:22px;color:#fff;background:var(--corteza);width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
 .step b{color:var(--azul)}
+.step span{color:var(--suave)}
 footer{padding:48px max(6vw,20px);font-size:14px;color:var(--suave)}
 
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--linea)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700;color:var(--azul)}}
@@ -121,7 +129,6 @@ footer{padding:48px max(6vw,20px);font-size:14px;color:var(--suave)}
   <a href="#experiencia">Experiencia</a>
   <a href="#manifiesto">Manifiesto</a>
   <a href="#contenido">Contenido</a>
-  <a href="#cambios">Resumen de cambios</a>
 </nav>
 
 <main>
@@ -129,16 +136,21 @@ footer{padding:48px max(6vw,20px);font-size:14px;color:var(--suave)}
 <!-- 1. PORTADA -->
 <section id="portada">
  <div class="cover">
-  <div>
-   <div class="eye">ADN de Marca · 2026</div>
-   <div class="word">KIKA</div>
-   <div class="art">100% ARTESANAL</div>
-   <div class="tag">El gusto de volver.</div>
-   <div class="meta">
-    <div>Categoría<b>Despensa de alimentos artesanales</b></div>
-    <div>Origen<b>Villa Nueva, Guatemala</b></div>
-    <div>Preparado por<b>FoxBranding</b></div>
-   </div>
+  <div class="eye">ADN de Marca · 2026</div>
+  <div class="word">KIKA</div>
+  <div class="art">100% ARTESANAL</div>
+  <div class="tag">Marca guatemalteca de alimentos artesanales, naturales y orgánicos.</div>
+  <div class="meta">
+   <div>Categoría<b>Marca de alimentos</b></div>
+   <div>Modelo comercial<b>Tienda especializada</b></div>
+   <div>Mercado<b>Guatemala</b></div>
+   <div>Preparado por<b>FoxBranding</b></div>
+  </div>
+  <div class="uso">
+   <div class="eye">Cómo usar este documento</div>
+   <p>Este ADN es la base estratégica de KIKA. No es un texto para publicar completo: define quién es la marca y orienta todo lo que comunica. Cada bloque está marcado según su uso.</p>
+   <p><span class="pill pub">Público</span> &nbsp;Puede publicarse tal cual: web, sección «Nosotros», presentaciones.<br>
+   <span class="pill int">Interno</span> &nbsp;Guía para campañas, redes, atención y decisiones de marca.</p>
   </div>
  </div>
 </section>
@@ -146,148 +158,128 @@ footer{padding:48px max(6vw,20px);font-size:14px;color:var(--suave)}
 <!-- 2. ESENCIA -->
 <section id="esencia"><div class="wrap">
  <div class="eye">Sección 2 · Esencia de marca</div>
- <h2>Por qué existe KIKA</h2>
+ <h2>Lo que KIKA es y a dónde va</h2>
 
- <h3>Propósito</h3>
- <p class="lead">Que comprar comida para tu familia no sea un acto de fe. Que siempre sepás quién la hizo y por qué llegó a tu mesa.</p>
- <div class="why"><div class="h">Por qué lo planteamos así</div><dl>
-  <dt>Lo que nos dieron</dt><dd>La historia de inicio: emprender en familia y vender lácteos a vecinos que no encontraban dónde comprarlos.</dd>
-  <dt>Lo que proponemos</dt><dd>Un propósito nuevo, enfocado en el cliente.</dd>
-  <dt>La razón</dt><dd>La historia explica <em>cómo empezó</em> KIKA. El propósito debe explicar <em>por qué importa</em> para quien compra. Los vecinos no buscaban "lácteos": buscaban algo en qué confiar. La historia no se pierde: pasa al Manifiesto, donde tiene más fuerza.</dd>
- </dl></div>
+ <h3>Propósito <span class="pill int">Interno</span></h3>
+ <p class="lead">Que lo artesanal, lo natural y lo orgánico se puedan encontrar en un solo lugar.</p>
+ <p>Hoy, quien busca este tipo de alimentos en Guatemala tiene que recorrer ferias, mercados y productores distintos, sin un estándar que se repita. KIKA existe para reunirlos bajo un mismo nombre y en un solo lugar, y hacer que llevarlos a la mesa sea simple.</p>
 
- <h3>Visión</h3>
- <p class="lead">Que en Guatemala, decir "lo compré en KIKA" sea garantía suficiente.</p>
- <div class="why"><div class="h">Por qué cambiamos la visión</div><dl>
-  <dt>Lo que nos dieron</dt><dd><q>Que KIKA sea el lugar de confianza al que las familias guatemaltecas recurran (…). A largo plazo, aspiramos a convertir KIKA en una marca de referencia en Guatemala.</q></dd>
-  <dt>Lo que proponemos</dt><dd>La misma idea, en una sola frase.</dd>
-  <dt>La razón</dt><dd>Su visión era correcta: confianza y alcance nacional. Pero era larga y difícil de recordar. Una visión debe caber en una respiración para que todo el equipo la repita. Además, "marca de referencia" lo dicen muchas empresas. La nueva frase describe el resultado concreto: el día que el nombre KIKA, por sí solo, sea la garantía.</dd>
- </dl></div>
+ <h3>Visión <span class="pill pub">Público</span></h3>
+ <p class="lead">Ser la marca de alimentos artesanales, naturales y orgánicos que las familias reconocen en toda Guatemala, con una red de tiendas especializadas, en línea y físicas, presente en los principales departamentos del país.</p>
 
- <h3>Misión</h3>
- <p class="lead">Probamos y elegimos alimentos 100% artesanales y naturales de productores que conocemos. Los llevamos a las familias de Villa Nueva y alrededores con precio justo, buena presentación y un trato que recuerda tu nombre.</p>
- <div class="why"><div class="h">Por qué cambiamos la misión</div><dl>
-  <dt>Lo que nos dieron</dt><dd><q>Posicionar KIKA como una marca guatemalteca reconocida por la calidad de sus productos artesanales, su presentación profesional y la confianza que transmite.</q></dd>
-  <dt>Lo que proponemos</dt><dd>Una misión que dice qué hace KIKA cada día.</dd>
-  <dt>La razón</dt><dd>El texto original describía una <em>meta</em> (ser reconocidos), no una <em>acción</em>. La misión responde a tres preguntas: qué hacemos, para quién y cómo. Mantuvimos todos sus ingredientes: lo artesanal, Villa Nueva, la presentación y el trato personal. Agregamos "probamos y elegimos", porque ese es el trabajo real de KIKA: seleccionar lo mejor de cada proveedor.</dd>
- </dl></div>
+ <h3>Misión <span class="pill pub">Público</span></h3>
+ <p class="lead">En KIKA trabajamos con productores seleccionados para ofrecer, bajo nuestra propia marca, alimentos artesanales, naturales y orgánicos. Los reunimos en una tienda especializada y acompañamos a cada cliente con atención personalizada, desde el pedido hasta la entrega.</p>
 
- <h3>Valores</h3>
+ <h3>Valores <span class="pill int">Interno</span></h3>
+ <p>Cada valor responde a una pregunta distinta y se traduce en una práctica concreta.</p>
  <div class="grid">
-  <div class="card"><h4>Artesanal de verdad</h4><p>Todo lo que vendemos es 100% artesanal. Sin atajos.</p></div>
-  <div class="card"><h4>Sabor que se repite</h4><p>Si no lo volveríamos a comprar, no lo vendemos.</p></div>
-  <div class="card"><h4>Origen a la vista</h4><p>Decimos quién lo hace, dónde y cómo.</p></div>
-  <div class="card"><h4>Memoria de cliente</h4><p>Recordamos tu nombre, tus gustos y tu último pedido.</p></div>
-  <div class="card"><h4>Palabra cumplida</h4><p>Lo que prometemos llega. A clientes y a proveedores.</p></div>
- </div>
- <div class="why"><div class="h">Por qué renombramos los valores</div>
-  <table class="stack"><thead><tr><th>Valor original</th><th>Valor propuesto</th><th>Razón</th></tr></thead><tbody>
-   <tr><td>Autenticidad</td><td>Artesanal de verdad</td><td>"Autenticidad" es abstracto. El nuevo nombre dice qué significa ser auténtico en KIKA: ser 100% artesanal.</td></tr>
-   <tr><td>Calidad y sabor</td><td>Sabor que se repite</td><td>"Calidad" lo dicen todas las marcas y ya no diferencia. Lo convertimos en una regla clara, unida al eslogan: volver a comprar.</td></tr>
-   <tr><td>Compromiso con el cliente</td><td>Memoria de cliente</td><td>Conecta con su filosofía: conocer al cliente, llamarlo por su nombre y usar CRM e IA para atenderlo mejor.</td></tr>
-   <tr><td>Honestidad</td><td>Origen a la vista</td><td>Convierte la honestidad en algo que el cliente puede ver: el origen de cada producto.</td></tr>
-   <tr><td>Responsabilidad</td><td>Palabra cumplida</td><td>Misma idea, en lenguaje cotidiano y cercano, como habla la marca.</td></tr>
-  </tbody></table>
-  <p style="margin:0;font-size:15px">La esencia de cada valor se mantiene. Solo cambiamos cómo se dice, para que sean memorables y propios de KIKA.</p>
+  <div class="card"><h4>Honestidad</h4><p>La verdad sobre el producto.</p><p class="ap"><b>En la práctica:</b> cada etiqueta dice solo lo que el producto es. Peso exacto, ingredientes reales y los sellos 100% únicamente cuando se cumplen.</p></div>
+  <div class="card"><h4>Transparencia</h4><p>La claridad sobre cómo operamos.</p><p class="ap"><b>En la práctica:</b> precio final visible antes de pagar, condiciones de envío claras, sin cobros ocultos. Si falta un producto o hay un retraso, avisamos antes de que el cliente pregunte.</p></div>
+  <div class="card"><h4>Autenticidad</h4><p>Fidelidad a lo artesanal.</p><p class="ap"><b>En la práctica:</b> lo industrial no entra con nombre KIKA. Lácteos y panadería sin preservantes ni aditivos, con procesos verificados en cada proveedor.</p></div>
+  <div class="card"><h4>Compromiso con el cliente</h4><p>La relación con cada persona.</p><p class="ap"><b>En la práctica:</b> registramos preferencias, damos seguimiento después de cada pedido y resolvemos cualquier reclamo con rapidez.</p></div>
+  <div class="card"><h4>Responsabilidad</h4><p>El cumplimiento de la operación.</p><p class="ap"><b>En la práctica:</b> cadena de frío controlada, higiene en cada manipulación, pagos puntuales a proveedores y entregas en el horario acordado.</p></div>
  </div>
 </div></section>
 
 <!-- 3. POSICIONAMIENTO -->
 <section id="posicionamiento"><div class="wrap">
  <div class="eye">Sección 3 · Posicionamiento</div>
- <h2>El lugar que ocupa KIKA</h2>
+ <h2>Dónde compite KIKA y cómo gana</h2>
 
- <h3>Categoría</h3>
- <p>Despensa de alimentos 100% artesanales y naturales seleccionados.</p>
- <div class="why"><div class="h">Por qué esta categoría</div><dl>
-  <dt>Lo que nos dieron</dt><dd>El logo actual dice "Lácteos KIKA". En el formulario piden no limitarse a los lácteos.</dd>
-  <dt>La razón</dt><dd>Hoy venden lácteos, pan, huevos, frutas y verduras. Mañana, miel, café y carnes. "Despensa" permite crecer en categorías sin cambiar de marca. San Martín hizo algo parecido: nació panadería y luego creó su Market.</dd>
- </dl></div>
+ <h3>Categoría y modelo <span class="pill int">Interno</span></h3>
+ <div class="duo">
+  <div class="card"><h4>Categoría de marca</h4><p>Marca de alimentos artesanales, naturales y orgánicos.</p></div>
+  <div class="card"><h4>Modelo comercial</h4><p>Tienda especializada: primero en línea, después física y luego una red de sucursales.</p></div>
+ </div>
+ <p style="margin-top:16px"><b>Líneas de producto:</b> Lácteos · Panadería · Despensa · Frutas y verduras.</p>
 
- <h3>Público objetivo</h3>
+ <h3>Enfoque de producto <span class="pill int">Interno</span></h3>
+ <p>Todo lo que vende KIKA destaca por ser <b>100% artesanal</b>, <b>100% natural</b> o <b>100% orgánico</b>, según corresponda. No todos los productos reúnen los tres atributos. Lo que no se negocia es que cada uno comunique con exactitud lo que es.</p>
+
+ <h3>Público objetivo <span class="pill int">Interno</span></h3>
+ <p><b>Principal: familias que deciden la compra de alimentos del hogar.</b> Adultos de 25 a 55 años.</p>
  <ul class="clean">
-  <li>Adultos de 25 a 55 años que organizan la comida de casa.</li>
-  <li>Desconfían de lo industrial, pero no tienen tiempo de recorrer mercados.</li>
-  <li>Pagan un poco más si saben de dónde viene. No pagan "lujo".</li>
-  <li>Compran por WhatsApp y confían en la recomendación de su comunidad.</li>
-  <li>La mesa en familia es su ritual de la semana.</li>
+  <li>Prefieren lo hecho a mano y quieren saber qué están comiendo.</li>
+  <li>Quieren resolver la compra de la semana sin recorrer muchos lugares.</li>
+  <li>Pagan por una diferencia real en sabor y producto, no por una etiqueta de lujo.</li>
+  <li>Compran desde el celular y valoran que los atiendan rápido y bien.</li>
+  <li>Para ellos, la comida en familia es un momento importante.</li>
  </ul>
+ <p><b>Secundario: negocios</b> (cafeterías, restaurantes, tiendas) que necesitan un proveedor artesanal con estándar constante.</p>
 
- <h3>Territorio de marca</h3>
- <p class="lead">La confianza de quien elige por vos.</p>
+ <h3>Territorio de marca <span class="pill int">Interno</span></h3>
+ <p class="lead">Lo artesanal, con presentación de marca.</p>
+ <p>En Guatemala, lo artesanal suele venderse de forma informal: sin marca, sin consistencia y repartido en muchos lugares. KIKA lo convierte en marca. Y eso no depende solo de la presentación; se sostiene en cinco frentes:</p>
+ <div class="terr">
+  <div><b>Producto</b><span>Un estándar claro para que un producto lleve el nombre KIKA.</span></div>
+  <div><b>Sabor</b><span>El criterio final: si no destaca en la mesa, no entra.</span></div>
+  <div><b>Variedad</b><span>Cuatro líneas de producto en un solo pedido.</span></div>
+  <div><b>Identidad</b><span>Una sola marca, coherente en cada categoría y cada punto de contacto.</span></div>
+  <div><b>Experiencia de compra</b><span>Pedido fácil, atención personalizada y entrega cuidada.</span></div>
+ </div>
 
- <h3>Propuesta de valor única</h3>
- <p>KIKA prueba, elige y te lleva los alimentos 100% artesanales que tu familia va a querer volver a comprar, con el trato de alguien que ya sabe lo que te gusta.</p>
+ <h3>Propuesta única de valor <span class="pill pub">Público</span></h3>
+ <p class="lead">KIKA reúne en un solo lugar alimentos artesanales, naturales y orgánicos bajo una sola marca: el sabor de lo hecho a mano, con el estándar, la presentación y el servicio de una marca profesional.</p>
 
  <div class="tension">
-  <div class="t">No hacemos el queso. Pero le ponemos nuestro nombre.</div>
-  <p>Esta es la tensión creativa de KIKA. No fabrica nada y responde por todo. Es artesanal y usa inteligencia artificial. Esa incomodidad es su fuerza: la tecnología no la vuelve fría, la usa para acordarse de vos.</p>
+  <div class="t">Artesanal, pero con un solo apellido.</div>
+  <p>Lo artesanal es diverso por naturaleza: cada productor, cada lote, cada receta es distinta. KIKA lo reúne bajo un mismo nombre sin quitarle su carácter.</p>
+  <p>Esa es su tensión creativa. Responder con una sola marca por productos de distintas manos obliga a un control más exigente que el de cualquier productor aislado. Esa exigencia es justo lo que el cliente compra.</p>
  </div>
 
- <h3>Lo que KIKA rechaza y con lo que se alinea</h3>
+ <h3>Lo que KIKA rechaza y con lo que se alinea <span class="pill int">Interno</span></h3>
  <div class="duo">
-  <div class="no"><b>Rechaza</b>Lo industrial disfrazado de artesanal · El súper donde nadie sabe tu nombre · El "gourmet" caro solo por apariencia · Vender sin decir de dónde viene</div>
-  <div class="ok"><b>Se alinea</b>Los pequeños productores guatemaltecos · La mesa familiar del domingo · La tecnología que sirve para recordar · El boca a boca · El pan que tarda</div>
+  <div class="no"><b>Rechaza</b>Lo industrial presentado como artesanal · Lo artesanal informal, sin estándar · Competir por precio · Prometer un atributo que el producto no tiene</div>
+  <div class="ok"><b>Se alinea</b>Productores artesanales que cumplen un estándar · Familias que planifican su compra · Tecnología al servicio de la atención · Crecer con orden</div>
  </div>
 
- <h3>Frente al mercado guatemalteco</h3>
- <table class="stack"><thead><tr><th>Marca</th><th>Su fuerza</th><th>Lo que KIKA ofrece distinto</th></tr></thead><tbody>
-  <tr><td>San Martín</td><td>Escala y relato</td><td>Trato uno a uno</td></tr>
-  <tr><td>Pasajinak</td><td>Lácteos con origen propio</td><td>Varias categorías en un solo lugar</td></tr>
-  <tr><td>Foremost</td><td>Volumen y distribución</td><td>Producto artesanal</td></tr>
-  <tr><td>La Botica Verde</td><td>Selección consciente online</td><td>Precio medio y foco familiar</td></tr>
+ <h3>Referencias del mercado <span class="pill int">Interno</span></h3>
+ <table class="stack"><thead><tr><th>Referencia</th><th>Lo que ofrece</th><th>Diferencia de KIKA</th></tr></thead><tbody>
+  <tr><td>Enverdece</td><td>Se define como «supermercado consciente». Tienda en línea y tiendas físicas en zona 14 y San Marcos La Laguna. Reúne productos de muchos productores, con un discurso de agricultura regenerativa.</td><td>KIKA pone su propia marca en lo que vende. Su eje es lo artesanal y el sabor, no el activismo ecológico.</td></tr>
+  <tr><td>Cinco Azul</td><td>Supermercado en línea de productos orgánicos, locales, artesanales y ecológicos, con envío a todo el país. En su web no se ven productos de marca propia.</td><td>KIKA es una marca, no un catálogo de marcas ajenas. El cliente compra un nombre y un estándar que se repiten.</td></tr>
+  <tr><td>Pasajinak</td><td>Marca láctea familiar con producción propia y fuerte relato de origen.</td><td>KIKA cubre varias líneas de producto bajo una sola marca, no una sola categoría.</td></tr>
  </tbody></table>
- <p>Nadie combina las tres cosas: selección honesta, trato personal y precio accesible. Ese es el espacio de KIKA.</p>
+ <p><b>Conclusión:</b> las tiendas reúnen marcas; las marcas cubren una categoría. KIKA ocupa el espacio entre ambas: <b>una marca propia con la variedad de una tienda especializada</b>. Su ventaja está en el producto, la variedad y la experiencia, no en el precio.</p>
 </div></section>
 
 <!-- 4. PERSONALIDAD -->
 <section id="personalidad"><div class="wrap">
  <div class="eye">Sección 4 · Personalidad de marca</div>
- <h2>Cómo es KIKA si fuera una persona</h2>
- <p class="lead">Una mujer de 35 años. La vecina que siempre sabe dónde está lo bueno.</p>
- <p>Ordenada, con todo en el celular. Cocina los domingos para su familia. Te recomienda algo y acierta.</p>
+ <h2>Cómo es y cómo habla KIKA</h2>
+ <p class="lead">Una mujer de 35 años, profesional y de familia. Sabe de comida, cuida los detalles y siempre cumple lo que promete.</p>
 
- <h3>Arquetipos</h3>
+ <h3>Arquetipos <span class="pill int">Interno</span></h3>
  <div class="grid">
-  <div class="card"><h4>Principal: Cuidador</h4><p>Alimenta, protege y atiende. Piensa primero en tu familia.</p></div>
-  <div class="card"><h4>Secundario: Sabio</h4><p>Sabe elegir y explica por qué. Su criterio genera confianza.</p></div>
+  <div class="card"><h4>Principal: Cuidador</h4><p>Piensa en la familia que va a comer. Atiende, acompaña y resuelve.</p></div>
+  <div class="card"><h4>Secundario: Creador</h4><p>Valora el oficio, lo hecho a mano y el cuidado estético. Convierte lo artesanal en marca.</p></div>
  </div>
 
- <h3>5 adjetivos de la voz</h3>
- <div><span class="chip">Cercana</span><span class="chip">Ordenada</span><span class="chip">Honesta</span><span class="chip">Alegre</span><span class="chip">Segura</span></div>
+ <h3>5 adjetivos de la voz <span class="pill int">Interno</span></h3>
+ <div><span class="chip">Moderna</span><span class="chip">Familiar</span><span class="chip">Cercana</span><span class="chip">Profesional</span><span class="chip">Clara</span></div>
 
- <h3>Tono</h3>
+ <h3>Tono <span class="pill int">Interno</span></h3>
  <ul class="clean">
-  <li>Voseo guatemalteco natural.</li>
-  <li>Frases cortas.</li>
-  <li>Usa el nombre del cliente.</li>
-  <li>Recomienda como amiga que sabe, sin exagerar.</li>
+  <li>Respetuoso y natural. Trata de <b>tú</b> por defecto y pasa a <b>usted</b> si el cliente lo usa.</li>
+  <li>Español neutro, comprensible en todo el país. Sin modismos forzados ni voseo.</li>
+  <li>Frases claras y directas.</li>
+  <li>Describe el producto con precisión: atributos, peso, uso y conservación.</li>
+  <li>Cálido, sin diminutivos ni exceso de emojis.</li>
  </ul>
 
- <h3>Antitono: cómo nunca habla</h3>
+ <h3>Antitono <span class="pill int">Interno</span></h3>
  <ul class="clean">
-  <li>Infantil: sin diminutivos ni dibujos tiernos.</li>
+  <li>Infantil o demasiado informal.</li>
   <li>Corporativo y frío.</li>
-  <li>De lujo distante: "exclusivo", "premium".</li>
-  <li>Exagerado: "¡el mejor del mundo!".</li>
-  <li>Presionando para vender.</li>
+  <li>Exagerado: «el mejor del mundo», «lo más rico».</li>
+  <li>Centrado en precio: «lo más barato», «oferta imperdible».</li>
+  <li>De lujo distante: «exclusivo», «gourmet premium».</li>
  </ul>
 
  <h3>Ejemplo</h3>
  <div class="duo">
-  <div class="ok"><b>Así sí</b>"Ana, ya llegó el pan de masa madre que te gustó la otra vez. ¿Te apartamos uno?"</div>
-  <div class="no"><b>Así no</b>"¡¡OFERTA!! Aprovechá YA nuestros productos premium exclusivos."</div>
+  <div class="ok"><b>Así sí</b>«Hola, Ana. Ya tenemos disponible el pan de masa madre integral que pediste la semana pasada. ¿Te reservamos uno para el jueves?»</div>
+  <div class="no"><b>Así no</b>«¡¡Súper oferta!! Lo más barato de Guate 🔥🔥 ¡Aprovechá ya!»</div>
  </div>
-
- <div class="why"><div class="h">Por qué ajustamos el tono</div><dl>
-  <dt>Lo que nos dieron</dt><dd>En el test marcaron "Formal". Pero también escribieron: "moderna, profesional, cercana y dinámica" y "no excesivamente formal".</dd>
-  <dt>Lo que proponemos</dt><dd>Profesional en la forma, cercana en el trato.</dd>
-  <dt>La razón</dt><dd>Leímos "formal" como "seria y ordenada", no como "fría". Así respetamos ambas respuestas. Elegimos el voseo porque es como hablan sus clientes en Guatemala, y como ya escriben ustedes en sus mensajes: suena real, no aprendido.</dd>
- </dl></div>
- <div class="why"><div class="h">Por qué estos arquetipos</div><dl>
-  <dt>Lo que nos dieron</dt><dd>Relación con el cliente: amigo. Que lo haga sentir confiado, consentido y alegre.</dd>
-  <dt>La razón</dt><dd>El <b>Cuidador</b> recoge el lado familiar: alimentar y consentir. El <b>Sabio</b> recoge lo que hace distinta a KIKA: saber elegir. Juntos forman a "la amiga que sabe", que es justo la relación que describieron.</dd>
- </dl></div>
 </div></section>
 
 <!-- 5. IDENTIDAD VERBAL -->
@@ -295,39 +287,41 @@ footer{padding:48px max(6vw,20px);font-size:14px;color:var(--suave)}
  <div class="eye">Sección 5 · Identidad verbal</div>
  <h2>Cómo suena KIKA</h2>
 
- <h3>El nombre</h3>
+ <h3>El nombre <span class="pill int">Interno</span></h3>
  <ul class="clean">
-  <li><b>Origen:</b> el apodo de Rebequita, que de pequeña decía "RebeKika".</li>
-  <li><b>Sonido:</b> dos sílabas y doble K. Alegre y fácil de repetir.</li>
-  <li><b>Memoria:</b> alta. Lo dice un niño y lo recuerda un abuelo.</li>
-  <li><b>Cuidado:</b> suena tierno. Por eso la imagen visual debe ser madura, para equilibrar.</li>
-  <li><b>Recomendación:</b> mantener el nombre. Revisar su registro de marca en Guatemala.</li>
+  <li><b>Fonética:</b> dos sílabas y doble K. Corto, sonoro y fácil de pronunciar en todo el país.</li>
+  <li><b>Memorabilidad:</b> alta. Se recuerda tras escucharlo una vez.</li>
+  <li><b>Función:</b> no describe una categoría, por eso funciona como marca paraguas y puede crecer a nuevas líneas sin cambiar.</li>
+  <li><b>Cuidado:</b> su sonido es amable. La identidad visual debe ser sobria para dar el equilibrio profesional.</li>
+  <li><b>Uso del origen:</b> la historia del nombre es parte de la familia. Se comparte de forma espontánea (lives, entrevistas), no en la comunicación institucional.</li>
+  <li><b>Recomendación:</b> registrar la marca en Guatemala para alimentos y comercio.</li>
  </ul>
 
- <h3>Eslogan principal</h3>
- <p class="lead">El gusto de volver.</p>
- <div class="why"><div class="h">Por qué mantenemos su eslogan</div><dl>
-  <dt>Lo que nos dieron</dt><dd>"El gusto de volver", como propuesta inicial.</dd>
-  <dt>La razón</dt><dd>Funciona y lo mantenemos. Es corto, cálido y dice algo cierto: el negocio de KIKA vive de que el cliente vuelva. Une el gusto por el sabor con el gusto por la experiencia. Solo sumamos variantes para usar según el contexto.</dd>
- </dl></div>
-
- <h3>Variantes</h3>
+ <h3>Eslogan <span class="pill int">En definición</span></h3>
+ <p>El eslogan queda abierto hasta encontrar una frase que nazca de la identidad de KIKA. Propuestas para evaluar:</p>
  <ul class="clean">
-  <li>Elegido como si fuera para casa. <span style="color:var(--suave)">· para etiquetas y empaques</span></li>
-  <li>Tu despensa sabe tu nombre. <span style="color:var(--suave)">· para WhatsApp y atención</span></li>
-  <li>Lo bueno tarda. Nosotros lo esperamos. <span style="color:var(--suave)">· para pan y productos de proceso lento</span></li>
- </ul>
+  <li><b>«Lo artesanal, con nombre propio.»</b> <span style="color:var(--suave)">· Une lo artesanal con la marca propia.</span></li>
+   <li><b>«Hecho a mano. Firmado por KIKA.»</b> <span style="color:var(--suave)">· La marca como garantía del estándar.</span></li>
+  </ul>
 
- <h3>15 palabras que KIKA debe poseer</h3>
- <div>
-  <span class="chip">Despensa</span><span class="chip">Elegido</span><span class="chip">Artesanal</span><span class="chip">Masa madre</span><span class="chip">Crema</span><span class="chip">Origen</span><span class="chip">Confianza</span><span class="chip">Mesa</span><span class="chip">Familia</span><span class="chip">Volver</span><span class="chip">Tu nombre</span><span class="chip">Fresco</span><span class="chip">Honesto</span><span class="chip">Cerca</span><span class="chip">Domingo</span>
+ <h3>Sistema de sellos <span class="pill pub">Público</span></h3>
+ <p>Cada producto muestra solo los sellos que cumple. Ningún sello se usa como adorno.</p>
+ <div class="seals">
+  <div class="seal"><div class="s">100% ARTESANAL</div><p>Elaborado con procesos manuales y en lotes pequeños, sin producción industrial.</p></div>
+  <div class="seal"><div class="s" style="color:var(--huerta)">100% NATURAL</div><p>Sin preservantes, aditivos ni ingredientes artificiales.</p></div>
+  <div class="seal"><div class="s" style="color:var(--corteza)">100% ORGÁNICO</div><p>Producido sin químicos sintéticos. Solo con respaldo verificable del productor.</p></div>
  </div>
 
- <h3>Mensajes clave por audiencia</h3>
+ <h3>15 palabras que KIKA debe poseer <span class="pill int">Interno</span></h3>
+ <div>
+  <span class="chip">Artesanal</span><span class="chip">Natural</span><span class="chip">Orgánico</span><span class="chip">Hecho a mano</span><span class="chip">Masa madre</span><span class="chip">Crema</span><span class="chip">Sin preservantes</span><span class="chip">Estándar KIKA</span><span class="chip">Un solo lugar</span><span class="chip">Variedad</span><span class="chip">Fresco</span><span class="chip">Mesa familiar</span><span class="chip">Pedido fácil</span><span class="chip">Atención personalizada</span><span class="chip">Guatemala</span>
+ </div>
+
+ <h3>Mensajes clave por audiencia <span class="pill int">Interno</span></h3>
  <div class="grid">
-  <div class="card"><h4>Familias</h4><p>"Lo que llevás a tu mesa lo probamos antes nosotros."</p></div>
-  <div class="card"><h4>Negocios</h4><p>"Un solo proveedor para tus lácteos, pan y frescos artesanales. Con entrega cumplida."</p></div>
-  <div class="card"><h4>Productores</h4><p>"Te damos una vitrina con tu nombre. Contamos tu historia, no la escondemos."</p></div>
+  <div class="card"><h4>Familias</h4><p>«Lácteos, panadería, despensa, frutas y verduras artesanales, naturales y orgánicos. Todo en un solo pedido, con la misma marca y el mismo cuidado.»</p></div>
+  <div class="card"><h4>Negocios</h4><p>«Un proveedor de lácteos y panadería artesanal con estándar constante, entregas puntuales y facturación clara.»</p></div>
+  <div class="card"><h4>Productores</h4><p>«Crezca con KIKA: un canal estable y una marca que lleva su producto a más hogares, con reglas claras desde el inicio.»</p></div>
  </div>
 </div></section>
 
@@ -335,91 +329,90 @@ footer{padding:48px max(6vw,20px);font-size:14px;color:var(--suave)}
 <section id="visual"><div class="wrap">
  <div class="eye">Sección 6 · Identidad visual</div>
  <h2>Cómo se ve KIKA</h2>
- <p>Elegante, pero cálida. Seria, pero cercana. Una despensa de confianza, no una tienda de lujo.</p>
+ <p>Sobria, cálida y ordenada. Una marca de alimentos artesanales con la presencia de una marca profesional, en la etiqueta, en la web y en la tienda.</p>
 
- <h3>Paleta cromática</h3>
+ <div class="tbd"><div class="tt">LOGO POR DEFINIR</div><p>Área en construcción. El logotipo se desarrollará en la siguiente etapa del proyecto, a partir de los lineamientos de este ADN. Los colores, tipografías y elementos de esta sección son una dirección inicial y se ajustarán al camino gráfico que se elija.</p></div>
+
+ <h3>Paleta cromática <span class="pill int">Interno</span></h3>
  <div class="pal">
-  <div class="sw"><div class="c" style="background:#1F2F4D"></div><div class="i"><b>Azul KIKA · Primario</b><code>#1F2F4D</code><br>Confianza y orden. Logotipo y títulos.</div></div>
-  <div class="sw"><div class="c" style="background:#F3EBDD"></div><div class="i"><b>Crema · Secundario</b><code>#F3EBDD</code><br>Leche, pan y calidez. Fondos de marca.</div></div>
-  <div class="sw"><div class="c" style="background:#B5643C"></div><div class="i"><b>Corteza · Acento</b><code>#B5643C</code><br>Pan horneado y apetito. Detalles y botones.</div></div>
-  <div class="sw"><div class="c" style="background:#6E7F55"></div><div class="i"><b>Huerta · Apoyo</b><code>#6E7F55</code><br>Lo natural y el campo. Línea de frutas y verduras.</div></div>
-  <div class="sw"><div class="c" style="background:#FAFAF8;border-bottom:1px solid var(--linea)"></div><div class="i"><b>Blanco roto · Neutro</b><code>#FAFAF8</code><br>Limpieza y aire. Base de todo.</div></div>
-  <div class="sw"><div class="c" style="background:#2A2622"></div><div class="i"><b>Carbón · Neutro</b><code>#2A2622</code><br>Seriedad. Textos.</div></div>
+  <div class="sw"><div class="c" style="background:#1F2F4D"></div><div class="i"><b>Azul KIKA · Primario</b><code>#1F2F4D</code><br>Seriedad y orden. Logotipo y títulos.</div></div>
+  <div class="sw"><div class="c" style="background:#F3EBDD"></div><div class="i"><b>Crema · Secundario</b><code>#F3EBDD</code><br>Calidez y producto. Fondos de marca.</div></div>
+  <div class="sw"><div class="c" style="background:#B5643C"></div><div class="i"><b>Corteza · Acento</b><code>#B5643C</code><br>Apetito. Detalles y botones.</div></div>
+  <div class="sw"><div class="c" style="background:#6E7F55"></div><div class="i"><b>Huerta · Apoyo</b><code>#6E7F55</code><br>Lo natural y lo fresco.</div></div>
+  <div class="sw"><div class="c" style="background:#C8963E"></div><div class="i"><b>Miel · Apoyo</b><code>#C8963E</code><br>Despensa.</div></div>
+  <div class="sw"><div class="c" style="background:#FAFAF8;border-bottom:1px solid var(--linea)"></div><div class="i"><b>Blanco roto · Neutro</b><code>#FAFAF8</code><br>Base y aire.</div></div>
+  <div class="sw"><div class="c" style="background:#2A2622"></div><div class="i"><b>Carbón · Neutro</b><code>#2A2622</code><br>Textos.</div></div>
  </div>
- <div class="why"><div class="h">Por qué esta paleta</div><dl>
-  <dt>Lo que nos dieron</dt><dd>El logo actual (azul marino, verde, rosa y blanco) y una referencia en negro y crema.</dd>
-  <dt>La razón</dt><dd>Conservamos el <b>azul</b> del logo actual: da continuidad y los clientes ya lo asocian con KIKA. Tomamos el <b>crema</b> y el <b>carbón</b> de su referencia, porque les gustó esa elegancia. Sumamos <b>corteza</b> y <b>huerta</b> para dar calidez y abrir espacio a nuevas categorías. Quitamos el rosa: era parte del estilo infantil.</dd>
- </dl></div>
 
- <h3>Tipografía</h3>
+ <h3>Color por línea de producto <span class="pill int">Interno</span></h3>
+ <div class="cat">
+  <div style="background:#1F2F4D">Lácteos</div>
+  <div style="background:#B5643C">Panadería</div>
+  <div style="background:#A87A2C">Despensa</div>
+  <div style="background:#6E7F55">Frutas y verduras</div>
+ </div>
+ <p>El logotipo y la estructura de la etiqueta son siempre iguales. Solo cambia el color de la línea. Así, cada categoría se reconoce y todo se ve como una misma marca.</p>
+
+ <h3>Tipografía <span class="pill int">Interno</span></h3>
  <div class="duo">
-  <div class="type"><div class="s1">Young Serif</div><p style="margin:8px 0 0;font-size:15px;color:var(--suave)">Principal. Logotipo y titulares.</p></div>
-  <div class="type"><div class="s2">DM Sans</div><p style="margin:8px 0 0;font-size:15px;color:var(--suave)">Secundaria. Textos, precios y etiquetas.</p></div>
+  <div class="type"><div class="s1">Young Serif</div><p style="margin:8px 0 0;font-size:15px;color:var(--suave)">Principal. Logotipo, titulares y nombres de producto.</p></div>
+  <div class="type"><div class="s2">DM Sans</div><p style="margin:8px 0 0;font-size:15px;color:var(--suave)">Secundaria. Textos, precios, ingredientes y etiquetas.</p></div>
  </div>
- <div class="why"><div class="h">Por qué esta tipografía</div><dl>
-  <dt>Lo que nos dieron</dt><dd>Una referencia con serif fina y de alto contraste.</dd>
-  <dt>La razón</dt><dd>Mantenemos la serif, que transmite oficio y tradición, como en su referencia. Pero elegimos una de curvas más amables. La de la referencia se acerca al lujo; KIKA es de precio medio y quiere ser cercana.</dd>
- </dl></div>
+ <p style="margin-top:14px;font-size:15px;color:var(--suave)">Tipografías recomendadas. Pueden cambiar según el camino gráfico que se elija para el logotipo y la identidad final.</p>
 
- <h3>Elementos gráficos</h3>
+ <h3>Elementos gráficos distintivos <span class="pill int">Interno</span></h3>
  <ul class="clean">
-  <li><b>Sello 100% ARTESANAL:</b> el círculo del logo actual, simplificado. Va en cada producto.</li>
-  <li><b>Línea de origen:</b> cada etiqueta dice quién lo hizo y dónde.</li>
-  <li><b>Textura de papel kraft</b> en empaques y bolsas.</li>
-  <li><b>Código de color por categoría:</b> lácteos, panadería, huerta y despensa.</li>
+   <li><b>Sellos 100%</b> en forma de cápsula, siempre en la misma posición de la etiqueta.</li>
+  <li><b>Etiqueta con ficha clara:</b> nombre, sellos, peso, ingredientes y conservación.</li>
+  <li><b>Textura de papel kraft</b> en bolsas y empaques de panadería y despensa.</li>
  </ul>
 
- <h3>Fotografía e iconografía</h3>
+ <h3>Fotografía e iconografía <span class="pill int">Interno</span></h3>
  <ul class="clean">
-  <li>Luz natural de mañana.</li>
-  <li>Mesas reales, manos, migas, crema sobre el pan.</li>
-  <li>Productores con su producto.</li>
-  <li>Nada de estudio brillante ni comida "perfecta".</li>
-  <li>Iconos de línea fina, trazo redondeado, sin rellenos.</li>
+  <li>Luz natural, fondos limpios y producto protagonista.</li>
+  <li>Texturas reales: la miga del pan, la crema, la fruta recién cortada.</li>
+  <li>Procesos artesanales: manos amasando, cortando, empacando.</li>
+  <li>Mesas familiares reales, sin escenas forzadas.</li>
+  <li>Iconos de línea fina y trazo redondeado.</li>
  </ul>
-
- <div class="why"><div class="h">Por qué evolucionamos el logotipo</div><dl>
-  <dt>Lo que nos dieron</dt><dd>Logo actual con vaquita bebé y la palabra "Lácteos". Una referencia en negro con "KIKA · 100% ARTESANAL".</dd>
-  <dt>Lo que proponemos</dt><dd>Logotipo tipográfico "KIKA" con el sello "100% ARTESANAL", en azul y crema.</dd>
-  <dt>La razón</dt><dd>La vaquita hace ver la marca infantil, justo lo que quieren dejar atrás. Además, "Lácteos" y la vaca la atan a una sola categoría. Tiene muchos elementos y no se lee en tamaño pequeño. Su referencia va en la dirección correcta: madura y simple. Pero en negro se ve fría y de lujo. Por eso tomamos su estructura y la llevamos a colores más cálidos. La historia de la vaquita no se pierde: vive en el relato de la marca.</dd>
- </dl></div>
 </div></section>
 
 <!-- 7. EXPERIENCIA -->
 <section id="experiencia"><div class="wrap">
  <div class="eye">Sección 7 · Experiencia de marca</div>
- <h2>Lo que el cliente vive con KIKA</h2>
+ <h2>Lo que vive el cliente con KIKA</h2>
 
- <h3>Recorrido emocional</h3>
+ <h3>Recorrido emocional <span class="pill int">Interno</span></h3>
  <div class="steps">
-  <div class="step"><div><b>Descubrir.</b> Un vecino lo recomienda o ve un video. <br><span style="color:var(--suave)">Siente curiosidad y confianza prestada.</span></div></div>
-  <div class="step"><div><b>Primer pedido.</b> Le responden rápido, lo llaman por su nombre y llega a tiempo, bien presentado. <br><span style="color:var(--suave)">Siente alivio y sorpresa.</span></div></div>
-  <div class="step"><div><b>Volver.</b> KIKA le avisa que llegó lo que le gusta. <br><span style="color:var(--suave)">Se siente recordado. Este es el gusto de volver.</span></div></div>
+  <div class="step"><div><b>Descubrir.</b> Ve un producto bien presentado en redes o se lo recomiendan. Entiende en segundos qué es y qué lo hace distinto.<br><span>Siente curiosidad y seguridad.</span></div></div>
+  <div class="step"><div><b>Primer pedido.</b> Encuentra todo en un solo catálogo, con sellos y precios claros. Lo atienden por su nombre y recibe a tiempo, con la cadena de frío intacta.<br><span>Siente alivio: fue fácil.</span></div></div>
+  <div class="step"><div><b>Volver a comprar.</b> KIKA recuerda sus preferencias, le avisa de lo que le gusta y le facilita repetir el pedido.<br><span>Siente que la marca lo conoce.</span></div></div>
  </div>
 
- <h3>Puntos de contacto y promesa</h3>
+ <h3>Puntos de contacto y promesa <span class="pill int">Interno</span></h3>
  <table class="stack"><thead><tr><th>Punto de contacto</th><th>Promesa</th></tr></thead><tbody>
-  <tr><td>WhatsApp</td><td>Respuesta rápida y personal. Nunca un robot frío.</td></tr>
-  <tr><td>Redes sociales</td><td>Mostrar el origen real de cada producto.</td></tr>
-  <tr><td>Entrega</td><td>A tiempo, con cadena de frío y buen empaque.</td></tr>
-  <tr><td>Etiqueta</td><td>Decir siempre quién lo hizo.</td></tr>
-  <tr><td>Comunidad</td><td>Probar antes de comprar en ferias y encuentros.</td></tr>
-  <tr><td>Tienda física (futuro)</td><td>Que se sienta como la despensa de una casa, no como un súper.</td></tr>
+  <tr><td>Tienda en línea</td><td>Catálogo por línea de producto, sellos visibles y precio final claro antes de pagar.</td></tr>
+  <tr><td>WhatsApp</td><td>Atención personalizada y respuesta ágil, apoyada en el historial de cada cliente.</td></tr>
+  <tr><td>Redes sociales</td><td>Mostrar el producto real, cómo se hace y cómo se disfruta.</td></tr>
+  <tr><td>Etiqueta y empaque</td><td>La misma identidad en cada producto, con información completa.</td></tr>
+  <tr><td>Entrega</td><td>Puntual, con cadena de frío y un empaque que llegue impecable.</td></tr>
+  <tr><td>Ventas a negocios</td><td>Estándar constante, pedidos programados y facturación clara.</td></tr>
+  <tr><td>Tienda física (próxima etapa)</td><td>Ordenada por líneas de producto, con la misma claridad de la tienda en línea.</td></tr>
  </tbody></table>
 </div></section>
 
 <!-- 8. MANIFIESTO -->
 <section id="manifiesto" class="mani"><div class="wrap">
- <div class="eye">Sección 8 · Manifiesto</div>
+ <div class="eye">Sección 8 · Manifiesto &nbsp;<span class="pill pub">Público</span></div>
  <div class="txt">
-  <p>Nosotros no hacemos el queso. Tampoco horneamos el pan.<br>Hacemos algo que también cuesta: elegir.</p>
-  <p>Probamos, preguntamos, visitamos. Y solo ponemos nuestro nombre en lo que serviríamos en nuestra propia mesa.</p>
-  <p>Empezamos vendiendo crema a los vecinos. Después, a nuestra comunidad de la iglesia. Nos llamamos como nuestra hija nos enseñó a decir su nombre: Kika.</p>
-  <p>Creemos que comprar comida no debería ser un acto de fe a ciegas. Que tenés derecho a saber quién hizo lo que llevás a casa. Que el pan bueno tarda, y vale la pena esperarlo.</p>
-  <p>Creemos que un negocio puede crecer sin olvidarse de nadie. Por eso anotamos tu nombre, lo que te gusta y lo que pediste la última vez. No para venderte más. Para atenderte mejor.</p>
-  <p>No somos un súper. No somos una tienda de lujo.<br>Somos la despensa que te conoce.</p>
-  <p>Y si hicimos bien nuestro trabajo, ya sabés lo que va a pasar:</p>
-  <p class="end">vas a volver.</p>
+  <p>Lo artesanal en Guatemala tiene un problema: está disperso.</p>
+  <p>Un buen queso en un lugar, el pan en otro, la miel en otro más. Sin marca, sin un estándar que se repita, sin la certeza de que la próxima vez será igual.</p>
+  <p>Nosotros creemos que lo hecho a mano merece más.</p>
+  <p>Por eso existe KIKA: una sola marca para los alimentos artesanales, naturales y orgánicos que vale la pena llevar a casa. Lácteos, panadería, despensa, frutas y verduras, reunidos en un mismo lugar.</p>
+  <p>Cada producto que lleva nuestro nombre cumple un estándar. Si es artesanal, lo decimos. Si es natural u orgánico, también. Y si no lo es, no lo prometemos.</p>
+  <p>Cuidamos el sabor, la presentación y cada pedido, porque una marca se demuestra en los detalles. Usamos la tecnología para conocerte mejor, no para alejarnos.</p>
+  <p>Y crecemos con un objetivo claro: que en toda Guatemala, lo artesanal tenga un nombre.</p>
+  <p class="end">Ese nombre es KIKA.</p>
  </div>
 </div></section>
 
@@ -428,53 +421,32 @@ footer{padding:48px max(6vw,20px);font-size:14px;color:var(--suave)}
  <div class="eye">Sección 9 · Arquitectura de contenido</div>
  <h2>De qué habla KIKA</h2>
 
- <h3>Pilares</h3>
+ <h3>Pilares de contenido <span class="pill int">Interno</span></h3>
  <div class="grid">
-  <div class="card"><h4>Origen</h4><p>Quién lo hace y cómo.</p></div>
-  <div class="card"><h4>Mesa KIKA</h4><p>Recetas y usos: qué hacer con la crema, el requesón, el pan.</p></div>
-  <div class="card"><h4>Cómo elegimos</h4><p>Lo que probamos, lo que aceptamos y lo que no.</p></div>
-  <div class="card"><h4>Familia KIKA</h4><p>La historia, el equipo y los clientes reales.</p></div>
-  <div class="card"><h4>Lo que llegó</h4><p>Novedades, temporada y disponibilidad.</p></div>
+  <div class="card"><h4>Producto</h4><p>Qué es, qué lo hace distinto y qué sellos cumple.</p></div>
+  <div class="card"><h4>Estándar KIKA</h4><p>Qué exigimos para que un producto lleve nuestro nombre, y qué no entra.</p></div>
+  <div class="card"><h4>En la mesa</h4><p>Recetas, usos y combinaciones con productos KIKA.</p></div>
+  <div class="card"><h4>Un solo lugar</h4><p>La variedad: cómo armar el pedido de la semana con las cuatro líneas.</p></div>
+  <div class="card"><h4>Novedades</h4><p>Lanzamientos, productos de temporada y nuevas líneas.</p></div>
  </div>
 
- <h3>Formatos por canal</h3>
+ <h3>Formatos por canal <span class="pill int">Interno</span></h3>
  <table class="stack"><thead><tr><th>Canal</th><th>Formato</th></tr></thead><tbody>
-  <tr><td>WhatsApp</td><td>Estados con lo que llegó, catálogo y mensajes personales.</td></tr>
-  <tr><td>Instagram</td><td>Reels cortos y carruseles de recetas.</td></tr>
-  <tr><td>TikTok</td><td>Videos de proceso y pruebas de producto.</td></tr>
-  <tr><td>Facebook</td><td>Comunidad local de Villa Nueva, público de 40 a 55.</td></tr>
-  <tr><td>Etiqueta</td><td>Código QR con la historia del productor.</td></tr>
+  <tr><td>Tienda en línea</td><td>Fichas de producto completas: sellos, ingredientes, uso y conservación.</td></tr>
+  <tr><td>Instagram</td><td>Reels de producto y proceso, carruseles de recetas y de sellos.</td></tr>
+  <tr><td>TikTok</td><td>Videos cortos de proceso y de «armamos el pedido de la semana».</td></tr>
+  <tr><td>Facebook</td><td>Novedades, recetas y comunidad, para el público de 35 a 55.</td></tr>
+  <tr><td>WhatsApp</td><td>Catálogo, avisos según preferencias y recordatorios de recompra.</td></tr>
  </tbody></table>
 
- <h3>5 ideas de alto impacto</h3>
+ <h3>5 ideas de contenido de alto impacto <span class="pill int">Interno</span></h3>
  <div class="steps">
-  <div class="step"><div><b>"Lo que no entró".</b> Probamos 5 quesos, elegimos 1 y contamos por qué. Demuestra criterio y honestidad.</div></div>
-  <div class="step"><div><b>"Conocé a quien lo hace".</b> Mini documental de 60 segundos por proveedor.</div></div>
-  <div class="step"><div><b>"La receta de doña…".</b> Clientes reales cocinan con productos KIKA.</div></div>
-  <div class="step"><div><b>"El pan tarda 24 horas".</b> La masa madre, del amasado al horno, en timelapse.</div></div>
-  <div class="step"><div><b>"RebeKika".</b> La familia cuenta el origen del nombre. El video más importante de la marca.</div></div>
+  <div class="step"><div><b>«El estándar KIKA».</b> Serie que muestra qué debe cumplir un producto para llevar la marca, y qué se descartó. Convierte el control interno en argumento de venta.</div></div>
+  <div class="step"><div><b>«Así se hace».</b> El proceso artesanal de la masa madre o de la crema, de principio a fin. Muestra el oficio sin depender del proveedor.</div></div>
+  <div class="step"><div><b>«Leer la etiqueta».</b> La diferencia entre artesanal, natural y orgánico, explicada con productos reales. Educa y refuerza la honestidad de la marca.</div></div>
+  <div class="step"><div><b>«La mesa de la semana».</b> Un pedido KIKA convertido en desayunos y cenas familiares. Demuestra la variedad en un solo lugar.</div></div>
+  <div class="step"><div><b>«De la tienda a tu puerta».</b> Campaña de lanzamiento de la tienda en línea: pedir, recibir y abrir el empaque. Muestra lo fácil que es comprar.</div></div>
  </div>
-</div></section>
-
-<!-- ANEXO -->
-<section id="cambios"><div class="wrap">
- <div class="eye">Anexo · Resumen de cambios</div>
- <h2>Qué mantuvimos y qué evolucionó</h2>
- <p>Ustedes nos dieron una base sólida. Esta tabla resume qué tomamos tal cual y qué ajustamos, con su razón en una línea.</p>
- <table class="stack"><thead><tr><th>Elemento</th><th>Decisión</th><th>Razón</th></tr></thead><tbody>
-  <tr><td>Nombre KIKA</td><td>Se mantiene</td><td>Es memorable y tiene una historia real.</td></tr>
-  <tr><td>"100% Artesanal"</td><td>Se mantiene</td><td>Es central para la marca. Ahora vive en el sello.</td></tr>
-  <tr><td>Eslogan</td><td>Se mantiene + 3 variantes</td><td>Dice algo cierto: KIKA vive de que el cliente vuelva.</td></tr>
-  <tr><td>Propósito</td><td>Nuevo</td><td>La historia dice cómo empezó; el propósito, por qué importa al cliente.</td></tr>
-  <tr><td>Visión</td><td>Resumida</td><td>Misma idea en una frase fácil de recordar.</td></tr>
-  <tr><td>Misión</td><td>Reescrita</td><td>Pasa de meta a acción diaria: qué, para quién y cómo.</td></tr>
-  <tr><td>Valores</td><td>Renombrados</td><td>Misma esencia, nombres propios y concretos.</td></tr>
-  <tr><td>Tono</td><td>Ajustado</td><td>"Formal" leído como serio y ordenado, no frío. Con voseo.</td></tr>
-  <tr><td>Categoría</td><td>De "Lácteos" a "Despensa"</td><td>Permite crecer en productos sin cambiar de marca.</td></tr>
-  <tr><td>Vaquita y rosa</td><td>Se retiran</td><td>Hacen ver la marca infantil y la atan a los lácteos.</td></tr>
-  <tr><td>Azul</td><td>Se mantiene</td><td>Da continuidad con lo que los clientes ya conocen.</td></tr>
-  <tr><td>Referencia negra</td><td>Se toma su estructura</td><td>Se suaviza con colores cálidos para no verse de lujo.</td></tr>
- </tbody></table>
 </div></section>
 
 <footer>KIKA · ADN de Marca · 2026 · Documento preparado por FoxBranding</footer>
